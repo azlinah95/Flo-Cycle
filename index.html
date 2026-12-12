@@ -10,8 +10,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-:root{color-scheme:light dark;--bg:#f5f2fa;--card:#fff;--ink:#2b2442;--mute:#7b7494;--line:#e4def0;--per:#c9365f;--fer:#2f9e98;--acc:#6c4fc2;--grn:#2a8f48}
-@media(prefers-color-scheme:dark){:root{--bg:#15112a;--card:#201b3a;--ink:#efeaff;--mute:#a49cc4;--line:#322b52;--per:#ef5f88;--fer:#4cc3bc;--acc:#a58cf0;--grn:#5fd38a}}
+:root{color-scheme:light dark;--bg:#f5f2fa;--card:#fff;--ink:#2b2442;--mute:#7b7494;--line:#e4def0;--per:#c9365f;--fer:#2f9e98;--acc:#6c4fc2;--grn:#2a8f48;--blue:#2f6fe0}
+@media(prefers-color-scheme:dark){:root{--bg:#15112a;--card:#201b3a;--ink:#efeaff;--mute:#a49cc4;--line:#322b52;--per:#ef5f88;--fer:#4cc3bc;--acc:#a58cf0;--grn:#5fd38a;--blue:#6ea8ff}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","Avenir Next","Segoe UI",system-ui,sans-serif}
 body{padding:env(safe-area-inset-top,0) 0 calc(76px + env(safe-area-inset-bottom,0))}
@@ -32,8 +32,6 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .stat{background:var(--card);border-radius:14px;padding:12px 10px;text-align:center}
 .stat b{display:block;font-size:16px;font-weight:600}
 .stat span{font-size:12px;color:var(--mute)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);margin:12px 2px}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .mh button{border:0;background:var(--card);width:38px;height:38px;border-radius:50%;font-size:18px}
 .mh strong{font-size:17px}
@@ -42,13 +40,14 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .d{aspect-ratio:1;border:2px solid transparent;border-radius:50%;background:none;font-size:15px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .d small{font-size:9px;opacity:.65;line-height:1.1}
 .hj{text-align:center;color:var(--mute);font-size:13px;margin:-4px 0 12px}
-.d.p{background:color-mix(in srgb,var(--per) 16%,transparent);border-color:var(--per);font-weight:600}
+.d.p{background:color-mix(in srgb,var(--per) 16%,transparent);font-weight:600}
 .d small.cp{color:var(--per);opacity:1;font-weight:700}
 .d small.cg{color:var(--grn);opacity:1;font-weight:700}
 .d.pp{border:2px dashed var(--per)}
 .d.f{background:color-mix(in srgb,var(--fer) 22%,transparent)}
-.d.ov{border:2px solid var(--fer);background:color-mix(in srgb,var(--fer) 22%,transparent);font-weight:600}
-.d.t span{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.d.t{border-style:solid;border-color:var(--blue)}
+.d.t:not(.p):not(.f){background:color-mix(in srgb,var(--blue) 20%,transparent)}
+.d.t span{font-weight:700}
 .card{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px}
 .card h2{font-size:15px;margin:0 0 8px}
 .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -107,7 +106,6 @@ function analyze(){
       const s=lastP.start+k*avg;if(k===1)next=s;starts.push(s);
       const ov=s-14;
       for(let i=-5;i<=1;i++)pred[ov+i]='f';
-      pred[ov]='ov';
       for(let i=0;i<plen;i++)pred[s+i]='pp';
     }
   }
@@ -169,9 +167,7 @@ function cal(A){
   const hr=h1.month?(h1.month===h2.month?`${h1.month} ${h1.year}`:h1.year===h2.year?`${h1.month} – ${h2.month} ${h1.year}`:`${h1.month} ${h1.year} – ${h2.month} ${h2.year}`)+' AH':'';
   return `<div class="mh"><button data-m="-1" aria-label="Previous month">‹</button><strong>${cm.toLocaleDateString(undefined,{month:'long',year:'numeric',timeZone:'UTC'})}</strong><button data-m="1" aria-label="Next month">›</button></div>
   <div class="hj">${hr}</div>
-  <div class="grid">${g}</div>
-  <div class="legend"><span><i style="background:color-mix(in srgb,var(--per) 16%,transparent);border:2px solid var(--per)"></i>Period</span><span><i style="border:2px dashed var(--per)"></i>Predicted</span><span><i style="background:color-mix(in srgb,var(--fer) 30%,transparent)"></i>Fertile</span><span><i style="border:2px solid var(--fer)"></i>Ovulation</span><span><b style="color:var(--per)">3</b> period day</span><span><b style="color:var(--grn)">12</b> cycle day</span></div>
-  <p class="fine">Small number above each date is the Hijri day. The one below is your cycle day: red during your period, green after it. Tap a day to start a period (7 days are marked) or to add or remove a single day.</p>`;
+  <div class="grid">${g}</div>`;
 }
 
 function hist(A){
@@ -189,7 +185,7 @@ function hist(A){
 
 function render(){
   const A=analyze();
-  $app.innerHTML=view==='today'?today(A)+'<div style="margin-top:28px">'+cal(A)+'</div><p class="fine">Predictions are estimates from your logged cycles and improve with each one. They are not medical advice or a method of contraception.</p>':hist(A);
+  $app.innerHTML=view==='today'?today(A)+'<div style="margin-top:28px">'+cal(A)+'</div>':hist(A);
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
 }
 
